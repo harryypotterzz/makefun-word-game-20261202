@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Relay — The Last-Letter Chain Game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME PEOPLE WANT TO PLAY</p>
+    <h1>WORD RELAY</h1>
+    <p class="tagline">The last-letter chain game. One word leads to the next —<br>how long can you keep the relay alive?</p>
+
+    <div class="rules">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Chain it:</strong> every word you play must start with the <b>last letter</b> of the previous word.<br>
+          <span class="example">GARDEN → <b>N</b>EST → <b>T</b>ABLE → <b>E</b>AGLE</span></li>
+        <li><strong>Spark letter:</strong> if your word holds the golden spark letter, <b>+15 points</b>.</li>
+        <li><strong>Curse letter:</strong> if your word holds the red curse letter, <b>−10 points</b>. Dodge it!</li>
+        <li><strong>Combo:</strong> every valid word in a row adds <b>+5 per combo step</b>.</li>
+        <li><strong>Hearts:</strong> a real word with the wrong first letter costs <b>1 heart</b>. You have 3.</li>
+        <li><strong>Clock:</strong> <b>90 seconds</b>. Score 150+ for Bronze, 300+ for Silver, 500+ for Gold.</li>
+      </ol>
+      <p class="controls"><b>CONTROLS:</b> type a word, press <kbd>Enter</kbd> or click <b>LINK IT</b>. Mouse or keyboard — no install, no network.</p>
+      <p class="twist"><b>THE TWIST:</b> the spark and curse letters change every round, so the same chain is never the same puzzle twice — you are always hunting a word that starts with one letter, grabs the spark, and dodges the curse.</p>
+    </div>
+
+    <p id="best-line" class="foot"></p>
+    <button id="start-button" class="big-button">▶ START THE RELAY</button>
+    <p class="foot">An original word game. Words come from its built-in wordbook of common English words.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="timer" class="hud-value">1:30</span></div>
+      <div class="hud-box"><span class="hud-label">HEARTS</span><span id="hearts" class="hud-value hearts">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">WORDS</span><span id="words-count" class="hud-value">0</span></div>
+    </div>
+
+    <div class="letters-bar">
+      <div class="letter-card need">Next word must start with <span id="need-letter" class="letter-big">?</span></div>
+      <div class="letter-card spark">✦ Spark letter <span id="spark-letter" class="letter-big">?</span> <em>+15 if your word holds it</em></div>
+      <div class="letter-card curse">✖ Curse letter <span id="curse-letter" class="letter-big">?</span> <em>−10 if your word holds it</em></div>
+    </div>
+
+    <div id="chain" class="chain"></div>
+    <p id="combo" class="combo"></p>
+
+    <div class="input-row">
+      <input id="word-input" type="text" placeholder="Type your word…" autocomplete="off" maxlength="12" aria-label="Your word">
+      <button id="submit-button" class="big-button small">LINK IT ↵</button>
+      <button id="finish-button" class="ghost-button">End round</button>
+    </div>
+
+    <p id="feedback" class="feedback"></p>
+    <p id="breakdown" class="breakdown"></p>
+    <p class="hint">Tip: a word that starts with the right letter, holds the spark and dodges the curse is the perfect link.</p>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-reason">Time ran out!</h1>
+    <p class="end-score-line">Your score: <span id="end-score">0</span></p>
+    <p id="end-rank" class="end-rank">—</p>
+    <div class="end-stats">
+      <div><span class="hud-label">WORDS LINKED</span><span id="end-words" class="hud-value">0</span></div>
+      <div><span class="hud-label">BEST COMBO</span><span id="end-best-combo" class="hud-value">0</span></div>
+    </div>
+    <p class="end-chain-label">Your chain:</p>
+    <p id="end-chain" class="end-chain"></p>
+    <p class="rank-ladder">Ranks: 150+ Bronze Word Weaver · 300+ Silver Chain Champion · 500+ Gold Word Relay Master</p>
+    <button id="play-again-button" class="big-button">↻ PLAY AGAIN</button>
+    <button id="back-button" class="ghost-button">How to play</button>
+  </section>
+
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* styles.css — Word Relay's look: warm paper, ink and gold. */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f6ead2;
+  color: #2b2118;
+}
+.shell { max-width: 960px; margin: 0 auto; padding: 28px 24px 40px; }
+.hidden { display: none !important; }
+.screen { text-align: center; }
+
+.kicker { letter-spacing: 3px; font-size: 13px; color: #8a6d3b; margin: 6px 0 0; font-family: Arial, sans-serif; }
+h1 { font-size: 64px; margin: 6px 0 4px; letter-spacing: 4px; color: #7a3b12; }
+.tagline { font-size: 19px; font-style: italic; color: #5a4632; margin: 4px 0 20px; }
+
+.rules {
+  text-align: left; background: #fffaf0; border: 3px solid #7a3b12; border-radius: 14px;
+  padding: 18px 26px; margin: 0 auto 22px; max-width: 760px;
+  box-shadow: 0 4px 0 #d9c39a;
+}
+.rules h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: 2px; color: #7a3b12; font-family: Arial, sans-serif; }
+.rules ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.rules li { margin-bottom: 7px; }
+.example { color: #7a3b12; font-weight: bold; }
+.controls { font-size: 16px; margin: 12px 0 6px; }
+.controls kbd { background: #2b2118; color: #fff; border-radius: 5px; padding: 2px 8px; font-family: Arial, sans-serif; }
+.twist { font-size: 16px; background: #ffe9a8; border-radius: 8px; padding: 10px 12px; margin: 10px 0 0; }
+
+.big-button {
+  font-family: Arial, sans-serif; font-size: 22px; font-weight: bold; letter-spacing: 1px;
+  background: #c85a17; color: #fff; border: none; border-radius: 12px;
+  padding: 16px 34px; cursor: pointer; box-shadow: 0 4px 0 #7a3b12;
+}
+.big-button:hover { background: #d96a24; }
+.big-button.small { font-size: 19px; padding: 12px 22px; }
+.ghost-button {
+  font-family: Arial, sans-serif; font-size: 15px; background: transparent; color: #7a3b12;
+  border: 2px solid #7a3b12; border-radius: 10px; padding: 10px 16px; cursor: pointer; margin-left: 8px;
+}
+.foot { color: #8a6d3b; font-size: 14px; margin-top: 16px; }
+
+/* ---- play screen ---- */
+.hud { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+.hud-box, .end-stats div {
+  background: #fffaf0; border: 2px solid #7a3b12; border-radius: 10px;
+  padding: 8px 18px; min-width: 110px;
+}
+.hud-label { display: block; font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2px; color: #8a6d3b; }
+.hud-value { display: block; font-size: 30px; font-weight: bold; color: #2b2118; }
+.hearts { color: #c0392b; letter-spacing: 2px; }
+#timer.timer-low { color: #c0392b; }
+
+.letters-bar { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+.letter-card {
+  border-radius: 10px; padding: 10px 16px; font-size: 16px; font-family: Arial, sans-serif;
+  border: 2px solid #7a3b12; background: #fffaf0;
+}
+.letter-card em { display: block; font-size: 13px; color: #5a4632; margin-top: 2px; }
+.letter-big { font-size: 34px; font-weight: bold; }
+.letter-card.spark { border-color: #b8860b; background: #fff3c4; }
+.letter-card.spark .letter-big { color: #b8860b; }
+.letter-card.curse { border-color: #a93226; background: #fdeceb; }
+.letter-card.curse .letter-big { color: #a93226; }
+.letter-card.need .letter-big { color: #7a3b12; }
+
+.chain {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  background: #fffaf0; border: 2px dashed #c9a86a; border-radius: 12px;
+  padding: 18px; min-height: 74px; margin-bottom: 8px;
+}
+.chain-word {
+  font-family: Arial, sans-serif; font-weight: bold; font-size: 22px; letter-spacing: 1px;
+  background: #e8dcc3; border-radius: 8px; padding: 8px 14px;
+}
+.chain-start { background: #d9c39a; }
+.chain-last { background: #c85a17; color: #fff; }
+.chain-arrow { font-size: 22px; color: #8a6d3b; }
+.combo { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; color: #b8860b; min-height: 24px; margin: 4px 0 10px; }
+
+.input-row { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+#word-input {
+  font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; letter-spacing: 2px;
+  text-transform: uppercase; padding: 12px 16px; width: 300px; max-width: 80vw;
+  border: 3px solid #7a3b12; border-radius: 10px; background: #fff; color: #2b2118; text-align: center;
+}
+#word-input:focus { outline: 3px solid #f0b429; }
+.feedback { font-size: 19px; min-height: 28px; margin: 16px 0 4px; font-weight: bold; }
+.feedback-good { color: #1e7d32; }
+.feedback-bad { color: #a93226; }
+.breakdown { font-family: Arial, sans-serif; font-size: 14px; color: #5a4632; min-height: 20px; margin: 0 0 6px; }
+.hint { font-size: 15px; font-style: italic; color: #8a6d3b; }
+
+/* ---- end screen ---- */
+.end-score-line { font-size: 26px; margin: 6px 0; }
+.end-score-line span { font-size: 44px; font-weight: bold; color: #7a3b12; }
+.end-rank { font-size: 24px; font-weight: bold; color: #b8860b; margin: 8px 0 18px; }
+.end-stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+.end-chain-label { font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 2px; color: #8a6d3b; margin-bottom: 2px; }
+.end-chain { font-size: 19px; font-weight: bold; background: #fffaf0; border-radius: 10px; padding: 14px; line-height: 1.7; }
+.rank-ladder { font-size: 15px; color: #5a4632; margin: 14px 0 20px; }
